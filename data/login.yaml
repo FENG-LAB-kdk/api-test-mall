@@ -1,0 +1,108 @@
+# 登录模块用例数据：新增用例只改这里，不改代码
+- case_id: TC-LOGIN-001
+  title: 正确账号密码登录
+  username: admin
+  password: macro123
+  expect_success: true
+
+- case_id: TC-LOGIN-002
+  title: 密码错误
+  username: admin
+  password: wrong123
+  expect_success: false
+
+- case_id: TC-LOGIN-003
+  title: 账号不存在
+  username: nobody_xyz
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-004
+  title: 用户名为空字符串
+  username: ""
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-005
+  title: 密码为空字符串
+  username: admin
+  password: ""
+  expect_success: false
+
+- case_id: TC-LOGIN-006
+  title: 用户名传 null
+  username: null
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-007
+  title: 密码传 null
+  username: admin
+  password: null
+  expect_success: false
+
+- case_id: TC-LOGIN-008
+  title: 用户名含特殊字符
+  username: "admin@#$%^&*!"
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-009
+  title: SQL 注入尝试（用户名）
+  username: "' or 1=1 --"
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-010
+  title: SQL 注入尝试（密码）
+  username: admin
+  password: "' or '1'='1"
+  expect_success: false
+
+- case_id: TC-LOGIN-011
+  title: XSS 尝试（用户名）
+  username: "<script>alert(1)</script>"
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-012
+  title: 超长用户名（100 字符）
+  username: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-013
+  title: 中文用户名
+  username: "测试用户"
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-014
+  title: 用户名前后带空格
+  username: " admin "
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-015
+  title: 用户名为空格
+  username: " "
+  password: macro123
+  expect_success: false
+
+- case_id: TC-LOGIN-016
+  title: 密码为空格
+  username: admin
+  password: " "
+  expect_success: false
+
+- case_id: TC-LOGIN-017
+  title: 超长密码（60 字符）
+  username: admin
+  password: "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+  expect_success: false
+
+- case_id: TC-LOGIN-018
+  title: 密码含特殊字符
+  username: admin
+  password: "!@#$%^&*()"
+  expect_success: false

@@ -1,0 +1,57 @@
+# 订单列表用例数据
+- case_id: TC-ORDER-001
+  title: 默认分页查询
+  page_num: 1
+  page_size: 5
+
+- case_id: TC-ORDER-002
+  title: 按状态 0（待付款）筛选
+  page_num: 1
+  page_size: 5
+  status: 0
+
+- case_id: TC-ORDER-003
+  title: 按状态 1（待发货）筛选
+  page_num: 1
+  page_size: 5
+  status: 1
+
+- case_id: TC-ORDER-004
+  title: 按状态 2（已发货）筛选
+  page_num: 1
+  page_size: 5
+  status: 2
+
+- case_id: TC-ORDER-005
+  title: 按状态 3（已完成）筛选
+  page_num: 1
+  page_size: 5
+  status: 3
+
+- case_id: TC-ORDER-006
+  title: 按状态 4（已关闭）筛选
+  page_num: 1
+  page_size: 5
+  status: 4
+
+- case_id: TC-ORDER-007
+  title: pageSize=1
+  page_num: 1
+  page_size: 1
+
+- case_id: TC-ORDER-008
+  title: 第 2 页
+  page_num: 2
+  page_size: 5
+
+- case_id: TC-ORDER-009
+  title: 页码超界
+  page_num: 9999
+  page_size: 5
+  expect_empty_list: true
+
+- case_id: TC-ORDER-010
+  title: 按无效状态 5 筛选
+  page_num: 1
+  page_size: 5
+  status: 5
